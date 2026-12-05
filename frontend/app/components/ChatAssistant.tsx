@@ -16,19 +16,17 @@ import {
   User,
   X,
   Zap,
-  Sliders,
   Mic,
   MicOff,
   ArrowLeft,
   ArrowDown,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
-import { showToast } from "./Toast";
 import { API_BASE_URL } from "../config";
-import ThinkingLogsAccordion, { type ToolLog } from "./ThinkingLogsAccordion";
+import ThinkingLogsAccordion from "./ThinkingLogsAccordion";
 import { formatMessage } from "./chatFormatters";
 import { useSpeechRecognition } from "../hooks/useSpeechRecognition";
-import { useChatStream, ChatMessage, ChatThread } from "../hooks/useChatStream";
+import { useChatStream, ChatThread } from "../hooks/useChatStream";
 import ArtifactCanvas, { Artifact } from "./ArtifactCanvas";
 import ResearchStepper from "./ResearchStepper";
 

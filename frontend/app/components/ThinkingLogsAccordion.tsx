@@ -9,7 +9,7 @@ import {
   Settings,
   TrendingUp,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 // ── Shared Types ─────────────────────────────────────────────────────────────
 export interface ToolLog {

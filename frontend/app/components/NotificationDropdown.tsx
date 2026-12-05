@@ -8,7 +8,7 @@ import {
   CheckCircle,
   Trash2,
 } from "lucide-react";
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 export interface NotificationItem {
   id: string;

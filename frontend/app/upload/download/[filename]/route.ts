@@ -8,8 +8,6 @@ import {
   uploadsStore,
   verifyToken,
 } from "@/app/lib/store";
-import { logAuditEvent } from "@/app/lib/audit-logger";
-import { getClientIp } from "@/app/lib/rate-limiter";
 
 export async function GET(
   req: Request,

@@ -25,15 +25,13 @@ import {
   Crop,
   Volume2,
   VolumeX,
-  Compass,
   RotateCcw,
-  Check,
   AlertTriangle,
 } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 import { API_BASE_URL } from "../config";
 import PhotoCropperModal from "./PhotoCropperModal";
-import { playAiResponseChime, playClickSound } from "../lib/sound";
+import { playAiResponseChime, } from "../lib/sound";
 
 interface UserProfileProps {
   username: string;

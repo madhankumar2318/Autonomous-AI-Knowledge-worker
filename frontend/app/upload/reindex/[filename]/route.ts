@@ -10,8 +10,6 @@ import {
   verifyToken,
 } from "@/app/lib/store";
 import { verifyCsrf, csrfErrorResponse } from "@/app/lib/csrf";
-import { logAuditEvent } from "@/app/lib/audit-logger";
-import { getClientIp } from "@/app/lib/rate-limiter";
 
 export async function POST(
   req: Request,

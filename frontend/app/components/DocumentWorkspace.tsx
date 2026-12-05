@@ -5,10 +5,6 @@ import {
   FileJson,
   File,
   ChevronLeft,
-  ZoomIn,
-  ZoomOut,
-  RotateCcw,
-  RotateCw,
   Brain,
   Edit3,
   Save,
@@ -18,7 +14,6 @@ import {
   Download,
   Table,
   UploadCloud,
-  AlignLeft,
 } from "lucide-react";
 import React, { useEffect, useState, useCallback } from "react";
 import ChatAssistant from "./ChatAssistant";

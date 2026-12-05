@@ -9,8 +9,6 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { API_BASE_URL } from "../config";
-import { useAutoRefresh } from "../hooks/useAutoRefresh";
-import { showToast } from "./Toast";
 import StockChartDetail from "./StockChartDetail";
 
 interface StockQuote {

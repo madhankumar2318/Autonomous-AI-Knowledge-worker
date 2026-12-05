@@ -9,7 +9,6 @@ import {
 import React, { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { API_BASE_URL } from "../config";
-import { showToast } from "./Toast";
 
 interface StockQuote {
   symbol: string;

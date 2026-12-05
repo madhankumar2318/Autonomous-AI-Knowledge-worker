@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 import {
   UserRecord,
-  usersStore,
   generateToken,
   hashPassword,
   verifyPassword,
-  isAccountLocked,
   recordFailedLogin,
   recordSuccessfulLogin,
   recordUserSession,

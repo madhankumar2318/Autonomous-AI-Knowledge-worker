@@ -22,7 +22,7 @@ import {
   Eye,
   X,
 } from "lucide-react";
-import React, { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { formatMessage } from "./chatFormatters";
 
 // ── Types ──────────────────────────────────────────────────────────────────────

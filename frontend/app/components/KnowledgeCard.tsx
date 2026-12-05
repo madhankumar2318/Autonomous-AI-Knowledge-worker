@@ -1,21 +1,16 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   TrendingUp,
   TrendingDown,
   Sparkles,
   ExternalLink,
   ShieldCheck,
-  Building2,
   Cpu,
   Code2,
   DollarSign,
   Globe,
-  ArrowRight,
   BarChart2,
-  Layers,
-  Calendar,
-  UserCheck,
 } from "lucide-react";
 import { API_BASE_URL } from "../config";
 
