@@ -484,7 +484,11 @@ export default function Home_Page() {
   }, []);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("ak_theme") || "dark";
+    const rawTheme = localStorage.getItem("ak_theme");
+    const savedTheme = !rawTheme || rawTheme === "light" ? "dark" : rawTheme;
+    if (rawTheme === "light") {
+      localStorage.setItem("ak_theme", "dark");
+    }
     const savedAccent = localStorage.getItem("ak_accent") || "cyan";
     const accentColors: Record<string, string> = {
       cyan: "#22d3ee",
