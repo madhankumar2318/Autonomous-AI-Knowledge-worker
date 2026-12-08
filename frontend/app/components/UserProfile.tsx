@@ -608,7 +608,14 @@ export default function UserProfile({
     year: "numeric",
   });
   const isAdmin = username === "admin";
-  const displayAvatar = profile?.avatar || getCachedAvatar();
+  const rawAvatar = (profile?.avatar || getCachedAvatar() || "").trim();
+  const displayAvatar =
+    rawAvatar.startsWith("data:image/") ||
+    rawAvatar.startsWith("http://") ||
+    rawAvatar.startsWith("https://") ||
+    rawAvatar.startsWith("/")
+      ? rawAvatar
+      : "";
   const displayName = profile?.name || getCachedDisplayName() || username;
   const initials = (displayName || "U")
     .split(" ")
