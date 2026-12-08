@@ -19,7 +19,6 @@ import LoginForm from "./components/LoginForm";
 import NewsSection from "./components/NewsSection";
 import SearchSection from "./components/SearchSection";
 import StockSection from "./components/StockSection";
-import ThemeToggle from "./components/ThemeToggle";
 import { ToastContainer } from "./components/Toast";
 import UserProfile from "./components/UserProfile";
 import CmdKPalette from "./components/CmdKPalette";
@@ -879,8 +878,6 @@ export default function Home_Page() {
 
           {/* Actions */}
           <div className="header-actions">
-            <ThemeToggle />
-            <div className="header-divider" />
             <div style={{ position: "relative" }}>
               <button
                 type="button"
