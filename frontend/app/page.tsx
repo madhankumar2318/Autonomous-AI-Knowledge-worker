@@ -1254,12 +1254,6 @@ export default function Home_Page() {
           background: var(--border-light);
           margin: 0 2px;
         }
-        .header-actions > button:first-of-type {
-          width: 36px !important;
-          height: 36px !important;
-          border-radius: 12px !important;
-        }
-
         .header-notification-btn {
           position: relative;
           width: 36px;

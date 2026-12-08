@@ -45,7 +45,8 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var t = localStorage.getItem('ak_theme') || 'dark';
+                  var t = localStorage.getItem('ak_theme');
+                  if (!t || t === 'light') t = 'dark';
                   document.documentElement.setAttribute('data-theme', t);
                   var a = localStorage.getItem('ak_accent') || 'cyan';
                   var hexMap = {
