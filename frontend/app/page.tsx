@@ -1672,11 +1672,12 @@ export default function Home_Page() {
           }
           .app-sidebar {
             position: fixed !important;
-            top: 58px;
+            top: 0 !important;
             left: 0;
             bottom: 0;
-            width: 250px !important;
-            z-index: 100 !important;
+            width: 260px !important;
+            padding-top: 16px !important;
+            z-index: 120 !important;
             transform: translateX(-100%);
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
             background: var(--bg-sidebar) !important;
