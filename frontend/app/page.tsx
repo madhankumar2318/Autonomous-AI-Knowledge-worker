@@ -1292,6 +1292,8 @@ export default function Home_Page() {
           gap: 8px;
           padding: 4px 10px 4px 4px;
           height: 36px;
+          flex-shrink: 0;
+          white-space: nowrap;
           border-radius: 12px;
           background: var(--bg-secondary);
           border: 1px solid var(--border-light);
@@ -1745,10 +1747,14 @@ export default function Home_Page() {
             display: none !important;
           }
           .header-avatar-btn {
-            width: 36px !important;
+            width: auto !important;
+            min-width: 36px !important;
+            max-width: 36px !important;
             padding: 0 !important;
             justify-content: center !important;
+            overflow: hidden !important;
           }
+          .header-avatar-btn .avatar-info,
           .header-avatar-btn > svg {
             display: none !important;
           }
