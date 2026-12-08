@@ -107,6 +107,7 @@ export default function UserProfile({
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [cropperRawImage, setCropperRawImage] = useState<string | null>(null);
   const [showPhotoViewer, setShowPhotoViewer] = useState(false);
+  const [showRemovePhotoConfirm, setShowRemovePhotoConfirm] = useState(false);
 
   const getAuthHeaders = (): Record<string, string> => {
     const headers: Record<string, string> = {
@@ -225,9 +226,16 @@ export default function UserProfile({
   };
 
   const handleRemoveAvatar = () => {
+    setShowRemovePhotoConfirm(true);
+  };
+
+  const confirmRemoveAvatar = () => {
+    setShowRemovePhotoConfirm(false);
     setProfile((prev) => (prev ? { ...prev, avatar: "" } : prev));
     if (typeof window !== "undefined") {
       localStorage.removeItem(`ak_avatar_${username}`);
+      localStorage.removeItem(`ak_avatar_${username.toLowerCase()}`);
+      localStorage.removeItem("ak_avatar");
       localStorage.removeItem(`ak_avatar_raw_${username}`);
       window.dispatchEvent(
         new CustomEvent("ak-avatar-updated", { detail: { avatar: "" } })
@@ -636,7 +644,13 @@ export default function UserProfile({
       if (!res.ok) throw new Error();
       const data = await res.json();
 
-      const effectiveAvatar = data.avatar || getCachedAvatar();
+      const effectiveAvatar =
+        data.avatar !== undefined ? data.avatar : getCachedAvatar();
+      if (data.avatar === "" && typeof window !== "undefined") {
+        localStorage.removeItem(`ak_avatar_${username}`);
+        localStorage.removeItem(`ak_avatar_${username.toLowerCase()}`);
+        localStorage.removeItem("ak_avatar");
+      }
       const effectiveName = data.name || getCachedDisplayName() || username;
 
       setProfile((prev) => ({
@@ -3445,6 +3459,96 @@ export default function UserProfile({
                 }}
               >
                 {isDeletingAccount ? "Deleting…" : "Yes, Delete Account"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showRemovePhotoConfirm && (
+        <div
+          onClick={() => setShowRemovePhotoConfirm(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 130,
+            background: "rgba(0, 0, 0, 0.78)",
+            backdropFilter: "blur(8px)",
+            WebkitBackdropFilter: "blur(8px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "100%",
+              maxWidth: "360px",
+              background: "#0d111c",
+              borderRadius: "18px",
+              border: "1px solid rgba(239, 68, 68, 0.3)",
+              boxShadow: "0 24px 60px rgba(0, 0, 0, 0.9)",
+              padding: "22px",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
+              <div
+                style={{
+                  width: "36px",
+                  height: "36px",
+                  borderRadius: "10px",
+                  background: "rgba(239, 68, 68, 0.14)",
+                  border: "1px solid rgba(239, 68, 68, 0.25)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#ef4444",
+                  flexShrink: 0,
+                }}
+              >
+                <Trash2 size={16} />
+              </div>
+              <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#f8fafc" }}>
+                Remove Profile Photo?
+              </h3>
+            </div>
+            <p style={{ margin: "0 0 18px", fontSize: "13px", lineHeight: 1.5, color: "#94a3b8" }}>
+              Do you want to remove the picture from your profile? Your initials will be shown instead.
+            </p>
+            <div style={{ display: "flex", gap: "10px", justifyContent: "flex-end" }}>
+              <button
+                type="button"
+                onClick={() => setShowRemovePhotoConfirm(false)}
+                style={{
+                  padding: "8px 16px",
+                  borderRadius: "10px",
+                  background: "rgba(255, 255, 255, 0.06)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  color: "#e2e8f0",
+                  fontSize: "13px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmRemoveAvatar}
+                style={{
+                  padding: "8px 16px",
+                  borderRadius: "10px",
+                  background: "#ef4444",
+                  border: "1px solid #ef4444",
+                  color: "#ffffff",
+                  fontSize: "13px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Remove Photo
               </button>
             </div>
           </div>
