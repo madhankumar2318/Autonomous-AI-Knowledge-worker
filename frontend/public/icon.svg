@@ -1,37 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#060911" />
-    </linearGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22d3ee" />
-      <stop offset="100%" stop-color="#10b981" />
-    </linearGradient>
-  </defs>
+  <!-- Clean Dark Rounded Background -->
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="#0b0f19" stroke="#1e293b" stroke-width="10" />
 
-  <!-- Clean Rounded App Icon -->
-  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bgGrad)" stroke="url(#accentGrad)" stroke-width="10" stroke-opacity="0.45" />
+  <!-- Primary Clean AI Sparkle -->
+  <path
+    d="M256 108 C264 196, 316 248, 404 256 C316 264, 264 316, 256 404 C248 316, 196 264, 108 256 C196 248, 248 196, 256 108 Z"
+    fill="#22d3ee"
+  />
 
-  <!-- Minimal Neural Knowledge Emblem -->
-  <g stroke="url(#accentGrad)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <!-- Outer Hexagon / Knowledge Frame -->
-    <path d="M 256 108 L 380 180 L 380 332 L 256 404 L 132 332 L 132 180 Z" stroke-opacity="0.35" stroke-width="14" />
-    <!-- Inner AI Spark / Neural Connections -->
-    <path d="M 256 132 L 256 380" />
-    <path d="M 152 196 L 256 256 L 360 196" />
-    <path d="M 152 316 L 256 256 L 360 316" />
-  </g>
-
-  <!-- Crisp Neural Nodes -->
-  <circle cx="256" cy="132" r="16" fill="#22d3ee" />
-  <circle cx="152" cy="196" r="14" fill="#22d3ee" />
-  <circle cx="360" cy="196" r="14" fill="#22d3ee" />
-  <circle cx="152" cy="316" r="14" fill="#10b981" />
-  <circle cx="360" cy="316" r="14" fill="#10b981" />
-  <circle cx="256" cy="380" r="16" fill="#10b981" />
-
-  <!-- Central Core -->
-  <circle cx="256" cy="256" r="26" fill="#090d16" stroke="url(#accentGrad)" stroke-width="12" />
-  <circle cx="256" cy="256" r="10" fill="#ffffff" />
+  <!-- Small Accent Sparkle -->
+  <path
+    d="M368 112 C371 136, 384 149, 408 152 C384 155, 371 168, 368 192 C365 168, 352 155, 328 152 C352 149, 365 136, 368 112 Z"
+    fill="#ffffff"
+  />
 </svg>
