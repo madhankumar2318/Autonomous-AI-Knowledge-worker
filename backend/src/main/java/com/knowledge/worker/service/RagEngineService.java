@@ -14,7 +14,6 @@ import okhttp3.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
@@ -99,7 +98,6 @@ public class RagEngineService {
             pageMatcher.reset();
             int lastEnd = 0;
             int currentPage = 1;
-            String currentPageText = "";
 
             while (pageMatcher.find()) {
                 if (lastEnd > 0) {
@@ -208,7 +206,6 @@ public class RagEngineService {
     }
 
     private int findNaturalBreak(String text, int searchStart, int searchEnd) {
-        int best = -1;
         // Priority 1: Double newline (paragraph break)
         int doubleNewline = text.indexOf("\n\n", searchStart);
         if (doubleNewline != -1 && doubleNewline <= searchEnd) {
