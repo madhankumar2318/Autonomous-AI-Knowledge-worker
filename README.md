@@ -1,110 +1,90 @@
-# Autonomous AI Knowledge Worker — Java Full Stack Edition
+# 🤖 Autonomous AI Knowledge Worker
 
-An enterprise **Java Full Stack** application featuring an autonomous AI knowledge worker capable of real-time financial market intelligence, multi-ticker stock analysis, live news synthesis, and conversational document reasoning.
+An all-in-one **AI Knowledge Worker** web application that brings together **live world news**, **real-time stock market tracking**, **document Q&A**, and an **autonomous AI assistant** in one clean, dark-themed workspace.
 
-Built with a **Spring Boot 3 (Java 17 LTS)** backend and a **Next.js 15 (React 19 / TypeScript)** frontend.
+Built with **Next.js 15 (React / TypeScript)** on the frontend and **Spring Boot 3 (Java 17)** on the backend.
 
 ---
 
-## 🏗️ Architecture & Tech Stack
+## ✨ Key Features
 
-### ☕ Backend (`backend/`)
-- **Runtime**: Java 17 LTS
-- **Framework**: Spring Boot 3.3.4 (Spring MVC, Spring WebSocket)
-- **Security & Auth**: Spring Security 6, JJWT (`0.12.6`), stateless Bearer token authentication, BCrypt password encryption, refresh token rotation
-- **Persistence**: Spring Data JPA & Hibernate with HikariCP connection pooling
-- **AI Agent & LLM Engine**:
-  - Autonomous function calling tools: `get_stock_price`, `get_latest_news`, `web_search`
-  - Dual-model support: **Groq (Ultra-Fast)** (`openai/gpt-oss-120b`) and **Google Gemini 2.5** (`gemini-2.5-flash`)
-- **Real-Time Streaming**: Server-Sent Events (SSE) via `SseEmitter` (`POST /chat/stream`)
-- **Live Visuals**: Spring WebSocket (`/ws/live`) broadcasting market tick updates
+- **💬 Autonomous AI Assistant**
+  - Dual-model support: **Groq (Ultra-Fast)** and **Google Gemini 2.5**.
+  - Streams answers in real time with **Markdown**, **code blocks**, and **LaTeX math** formatting.
+  - Supports **voice input (Speech-to-Text)**, **multi-thread chat history**, and a **Jump to Latest** button.
+- **📰 Live News Feed**
+  - Real-time headlines across **World, Business, Technology, Science, Health, Sports, and Entertainment**.
+  - Topic search, instant category filtering, and mobile-friendly horizontal swipeable tabs.
+- **📈 Stock Market Tracker**
+  - Live stock prices, percentage changes, interactive charts, and sector filtering.
+- **📁 Document Workspace & AI Search**
+  - Upload **PDF, DOCX, XLSX, CSV, TXT, and JSON** files.
+  - Preview documents, edit text/tables, and ask the AI questions about your uploaded files.
+- **🔐 User Profile & Security**
+  - Secure login/registration with **JWT authentication**, **BCrypt password hashing**, and **CSRF protection**.
+  - Profile photo upload with an interactive **cropper**, device session management, and customizable preferences.
 
-### ⚛️ Frontend (`frontend/`)
-- **Framework**: Next.js 15 (App Router, Turbopack)
-- **UI Library**: React 19, TypeScript, Tailwind CSS v4, Lucide Icons
-- **Features**: Dual-model selector, Cmd+K command palette, Markdown & LaTeX math rendering, multi-threaded chat history, interactive stock charts, live market feeds
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | Next.js 15, React 19, TypeScript, Tailwind CSS v4, Lucide Icons |
+| **Backend** | Java 17 LTS, Spring Boot 3.3.4, Spring Security 6, Spring WebSocket |
+| **AI & Search** | Groq API, Google Gemini 2.5, SerpApi, Custom Tool Calling |
+| **Database** | Spring Data JPA / Hibernate (PostgreSQL / H2) |
 
 ---
 
 ## 📁 Project Structure
 
-```
-├── backend/           # Spring Boot 3 Java Backend
-│   ├── pom.xml               # Maven configuration (Java 17 LTS)
+```text
+├── backend/                 # Spring Boot 3 (Java 17) API Server
 │   ├── src/main/java/com/knowledge/worker/
-│   │   ├── config/           # SecurityConfig, CorsConfig, JwtAuthFilter, WebSocketConfig
-│   │   ├── controller/       # REST Controllers (Auth, Chat, Threads, Stock, News, Search, Upload)
-│   │   ├── dto/              # Strongly-typed Data Transfer Objects
-│   │   ├── entity/           # JPA Entities (User, ChatThread, ChatMessage, TokenUsage, etc.)
-│   │   ├── repository/       # Spring Data JPA Repositories
-│   │   ├── service/          # Business logic, AuthService, AgentService, StockService, etc.
-│   │   └── tools/            # Autonomous Agent tools (@Tool definitions)
-│   └── src/main/resources/application.yml
+│   │   ├── config/          # Security, JWT, CORS, WebSocket & DB setup
+│   │   ├── controller/      # REST API endpoints (Auth, Chat, News, Stock, Upload)
+│   │   ├── service/         # AI Agent, RAG engine, Market & News services
+│   │   ├── entity/          # Database models
+│   │   └── repository/      # JPA repositories
+│   └── pom.xml
 │
-└── frontend/                 # Next.js 15 Frontend
-    ├── app/                  # App Router pages and components
-    ├── hooks/                # useChatStream (SSE streaming hook)
-    ├── package.json          # Node dependencies
-    └── app/config.ts         # API base URL configuration (defaults to port 8080)
+└── frontend/                # Next.js 15 (React / TypeScript) App
+    ├── app/
+    │   ├── components/      # UI components (Chat, News, Stocks, Files, Profile)
+    │   ├── hooks/           # Custom hooks (useChatStream, useSpeechRecognition)
+    │   ├── lib/             # Helpers, store, and security utilities
+    │   └── config.ts        # API base URL configuration
+    └── package.json
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Quick Start
 
-### 1. Start the Spring Boot Backend
-
-Ensure you have **Java 17 LTS** and **Maven 3.9+** installed.
-
+### 1. Run the Backend (Java 17+ & Maven)
 ```bash
 cd backend
-mvn clean spring-boot:run
+mvn spring-boot:run
 ```
+Runs on `http://localhost:8080`.
 
-The Spring Boot backend will start on **`http://localhost:8080`**:
-- Health check: `http://localhost:8080/db/status`
-- Root test: `http://localhost:8080/`
-
-### 2. Start the Frontend
-
-Ensure you have **Node.js 18+** installed.
-
+### 2. Run the Frontend (Node.js 18+)
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-
-The application will be available at **`http://localhost:3000`** and connects automatically to the Spring Boot backend on port `8080`.
+Open `http://localhost:3000` in your browser.
 
 ---
 
-## 🔑 Environment Configuration
+## 🔑 Environment Variables
 
-In `backend/.env` (or pass via system properties / environment variables):
+Create `backend/.env` (never commit `.env` files to Git):
 ```env
 GROQ_API_KEY=your_groq_api_key
 GEMINI_API_KEY=your_gemini_api_key
+SERPAPI_KEY=your_serpapi_key
 DATABASE_URL=postgresql://user:password@host:5432/dbname
 ```
-
----
-
-## 🧪 Testing & Verification
-
-- **Backend Unit Tests**:
-  ```bash
-  cd backend
-  mvn test
-  ```
-- **Package Executable JAR**:
-  ```bash
-  cd backend
-  mvn clean package -DskipTests
-  java -jar target/backend-1.0.0.jar
-  ```
-- **Frontend Build Verification**:
-  ```bash
-  cd frontend
-  npm run build
-  ```
