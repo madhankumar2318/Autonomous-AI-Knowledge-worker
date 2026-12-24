@@ -702,15 +702,24 @@ export default function Home_Page() {
           style={{
             width: "52px",
             height: "52px",
-            borderRadius: "18px",
-            background: "linear-gradient(135deg, var(--accent-primary, #22d3ee), color-mix(in srgb, var(--accent-primary, #22d3ee) 70%, black))",
+            borderRadius: "16px",
+            overflow: "hidden",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            boxShadow: "0 8px 32px color-mix(in srgb, var(--accent-primary, #22d3ee) 40%, transparent)",
+            boxShadow: "0 8px 32px rgba(34, 211, 238, 0.25)",
           }}
         >
-          <Brain size={26} style={{ color: "white" }} />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 512 512"
+            style={{ width: "100%", height: "100%", display: "block" }}
+          >
+            <rect x="0" y="0" width="512" height="512" rx="116" fill="#0b0f19" />
+            <path d="M242 136 L124 204 L124 352 L242 296 Z" fill="#22d3ee" />
+            <path d="M270 136 L388 204 L388 352 L270 296 Z" fill="#f8fafc" />
+            <rect x="156" y="346" width="200" height="28" rx="14" fill="#22d3ee" />
+          </svg>
         </div>
         <div
           style={{

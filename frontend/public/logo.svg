@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Clean Dark Rounded Background -->
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="#0b0f19" stroke="#1e293b" stroke-width="10" />
+
+  <!-- Left Knowledge Wing (Clean Cyan) -->
+  <path
+    d="M242 136 L124 204 L124 352 L242 296 Z"
+    fill="#22d3ee"
+  />
+
+  <!-- Right Knowledge Wing (Crisp White) -->
+  <path
+    d="M270 136 L388 204 L388 352 L270 296 Z"
+    fill="#f8fafc"
+  />
+
+  <!-- Base Foundation Bar (Cyan) -->
+  <rect x="156" y="346" width="200" height="28" rx="14" fill="#22d3ee" />
+</svg>

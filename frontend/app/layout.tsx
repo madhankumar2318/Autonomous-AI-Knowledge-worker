@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/icon.svg?v=3", type: "image/svg+xml" },
+      { url: "/logo.svg", type: "image/svg+xml" },
     ],
     apple: [
-      { url: "/icon.svg?v=3", type: "image/svg+xml" },
+      { url: "/logo.svg", type: "image/svg+xml" },
     ],
   },
   openGraph: {
