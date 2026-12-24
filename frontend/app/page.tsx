@@ -881,14 +881,9 @@ export default function Home_Page() {
                   style={{ width: "100%", height: "100%", display: "block", borderRadius: "inherit" }}
                 >
                   <rect x="0" y="0" width="512" height="512" rx="116" fill="#0b0f19" />
-                  <path
-                    d="M256 108 C264 196, 316 248, 404 256 C316 264, 264 316, 256 404 C248 316, 196 264, 108 256 C196 248, 248 196, 256 108 Z"
-                    fill="#22d3ee"
-                  />
-                  <path
-                    d="M368 112 C371 136, 384 149, 408 152 C384 155, 371 168, 368 192 C365 168, 352 155, 328 152 C352 149, 365 136, 368 112 Z"
-                    fill="#ffffff"
-                  />
+                  <path d="M242 136 L124 204 L124 352 L242 296 Z" fill="#22d3ee" />
+                  <path d="M270 136 L388 204 L388 352 L270 296 Z" fill="#f8fafc" />
+                  <rect x="156" y="346" width="200" height="28" rx="14" fill="#22d3ee" />
                 </svg>
               </div>
             </div>
