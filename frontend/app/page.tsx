@@ -1,6 +1,5 @@
 "use client";
 import {
-  Brain,
   FolderOpen,
   LogOut,
   Search,
