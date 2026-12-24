@@ -873,9 +873,13 @@ export default function Home_Page() {
               {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
 
-            <div className="header-brand" title="AI Workspace">
+            <div className="header-brand" title="Autonomous AI Knowledge Worker">
               <div className="brand-logo">
-                <Brain className="w-5 h-5 text-white" />
+                <img
+                  src="/icon.svg"
+                  alt="AI Knowledge Worker"
+                  style={{ width: "100%", height: "100%", display: "block", borderRadius: "inherit" }}
+                />
               </div>
             </div>
           </div>
